@@ -1,6 +1,7 @@
 import {
     createMeeClient,
     getDefaultMeeGasTank,
+    getDefaultMEENetworkApiKey,
     getDefaultMEENetworkUrl,
     getMEEVersion,
     MEEVersion,
@@ -34,12 +35,11 @@ async function main() {
     });
     
     const isStaging = true; // select staging environment for testnet access
-    const sponsorshipApiKey = "mee_3Zmc7H6Pbd5wUfUGu27aGzdf"; // default staging api key (rate limited) with sponsorship enabled
 
     const meeClient = await createMeeClient({
         account: smartAccount,
         url: getDefaultMEENetworkUrl(isStaging),
-        apiKey: sponsorshipApiKey,
+        apiKey: getDefaultMEENetworkApiKey(isStaging)
     });
 
     /**
